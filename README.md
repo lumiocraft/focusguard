@@ -1,5 +1,7 @@
 # Lumio FocusGuard
 
+[![CI](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-focusguard)](https://github.com/lumiocraft/lumio-focusguard/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-focusguard)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+
 **Something just stole your keyboard focus while you were typing. Which program was it?**
 
 `lumio-focusguard` watches which window comes to the front, tells a switch you made from one a program forced on you, names the program, and can hand focus back to the window you were using. One small console exe. No installer, no account, no network.
@@ -46,11 +48,13 @@ It brings your previous window back with `SetForegroundWindow`. Windows blocks t
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-focusguard-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-focusguard-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it and open a terminal in that folder.
 3. Run `lumio-focusguard.exe`, or `lumio-focusguard.exe --guard`.
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-focusguard-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
