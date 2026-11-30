@@ -61,7 +61,7 @@ It reads the title, program name and class of the window that comes to the front
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-focusguard.git
+git clone https://github.com/lumiocraft/lumio-focusguard.git
 cd lumio-focusguard
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o lumio-focusguard.exe ./cmd/lumio-focusguard

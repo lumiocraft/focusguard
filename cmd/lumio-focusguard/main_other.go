@@ -5,7 +5,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/botyoiu852/lumio-focusguard/internal/focus"
+	"github.com/lumiocraft/lumio-focusguard/internal/focus"
 )
 
 func platformMain(focus.Options) int {

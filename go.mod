@@ -1,3 +1,3 @@
-module github.com/botyoiu852/lumio-focusguard
+module github.com/lumiocraft/lumio-focusguard
 
 go 1.22

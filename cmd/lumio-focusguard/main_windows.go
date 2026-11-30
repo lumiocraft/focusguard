@@ -8,8 +8,8 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/botyoiu852/lumio-focusguard/internal/focus"
-	"github.com/botyoiu852/lumio-focusguard/internal/winfocus"
+	"github.com/lumiocraft/lumio-focusguard/internal/focus"
+	"github.com/lumiocraft/lumio-focusguard/internal/winfocus"
 )
 
 func platformMain(o focus.Options) int {
