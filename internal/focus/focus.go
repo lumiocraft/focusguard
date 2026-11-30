@@ -104,8 +104,8 @@ func Classify(prev, cur WinInfo, idleMs int, c Config) Verdict {
 		return Ignored
 	case IsShellUI(cur):
 		return Ignored
-	case prev.Valid() && prev.PID == cur.PID:
-		return Ignored
+	case !prev.Valid() || prev.PID == cur.PID:
+		return Ignored // the window you start in, or the same program
 	case c.allowed(cur.Proc):
 		return Allowed
 	case idleMs >= c.StealIdleMs:
@@ -168,6 +168,9 @@ func (e *Engine) Handle(cur WinInfo, idleMs int, now time.Time) Event {
 		}
 	}
 	ev.Name = ev.Verdict.String()
+	if !ev.From.Valid() && ev.Verdict == Ignored {
+		ev.Name = "start"
+	}
 	if ev.Restored {
 		// the window we gave focus back to is the foreground again
 		// (the hook will report it, and it will count as the same program or a user change)
@@ -201,10 +204,10 @@ func short(s string, n int) string {
 
 // Line is the text printed for one event.
 func Line(ev Event) string {
-	to := fmt.Sprintf("%s %q", ev.To.Proc, short(ev.To.Title, 40))
+	to := ev.To.Proc + " \"" + short(ev.To.Title, 40) + "\""
 	from := "nothing"
 	if ev.From.Valid() {
-		from = fmt.Sprintf("%s %q", ev.From.Proc, short(ev.From.Title, 40))
+		from = ev.From.Proc + " \"" + short(ev.From.Title, 40) + "\""
 	}
 	s := fmt.Sprintf("%s  %-7s  %s  <-  %s  (idle %.1fs)", ev.Time.Format("15:04:05"), ev.Name, to, from, float64(ev.IdleMs)/1000)
 	if ev.Note != "" {
@@ -260,7 +263,7 @@ func Summary(evs []Event) string {
 	fmt.Fprintf(&b, "%-*s  %6s  %8s  %-8s  %s\n", w, "PROGRAM", "STEALS", "RETURNED", "LAST", "LAST WINDOW")
 	for _, n := range names {
 		a := m[n]
-		fmt.Fprintf(&b, "%-*s  %6d  %8d  %-8s  %q\n", w, n, a.n, a.restored, a.last.Format("15:04:05"), short(a.title, 40))
+		fmt.Fprintf(&b, "%-*s  %6d  %8d  %-8s  \"%s\"\n", w, n, a.n, a.restored, a.last.Format("15:04:05"), short(a.title, 40))
 	}
 	return b.String()
 }

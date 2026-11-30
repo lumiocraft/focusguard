@@ -35,6 +35,7 @@ func TestClassify(t *testing.T) {
 		{"taskbar", a, WinInfo{HWND: 5, PID: 9, Proc: "explorer.exe", Class: "Shell_TrayWnd"}, 9000, Ignored},
 		{"start menu", a, win(9, "StartMenuExperienceHost.exe", ""), 9000, Ignored},
 		{"none", a, WinInfo{}, 9000, Ignored},
+		{"first window", WinInfo{}, b, 9000, Ignored},
 	}
 	for _, c := range cases {
 		if got := Classify(c.prev, c.cur, c.idle, cfg); got != c.want {
@@ -128,5 +129,13 @@ func TestDemo(t *testing.T) {
 	}
 	if strings.Count(Demo(false), "STOLEN") < 3 {
 		t.Error("expected several steals")
+	}
+}
+
+func TestPathTitleNotEscaped(t *testing.T) {
+	e := NewEngine(cfg, nil)
+	ev := e.Handle(win(2, "a.exe", `C:\dir\x`), 0, time.Now())
+	if strings.Contains(Line(ev), `\\`) {
+		t.Error(Line(ev))
 	}
 }
