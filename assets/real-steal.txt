@@ -1,0 +1,6 @@
+lumio-focusguard is watching. Press Ctrl+C for the summary.
+guard on: stolen focus is handed back.
+18:14:20  STOLEN   notepad.exe "Untitled - Notepad"  <-  WindowsTerminal.exe "C:\ProgramData\GitHub\HostedComputeAgen..."  (idle 235.1s)  [focus handed back to WindowsTerminal.exe]
+
+PROGRAM      STEALS  RETURNED  LAST      LAST WINDOW
+notepad.exe       1         1  18:14:20  "Untitled - Notepad"

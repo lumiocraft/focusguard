@@ -12,7 +12,7 @@ A simulated session (made-up programs, but the real engine and the real output f
 
 ![lumio-focusguard demo session](assets/demo.png)
 
-And a real run recorded by the Windows runner in this repo's CI, with the watcher running while a program opens a window:
+And a real run recorded by the Windows runner in this repo's CI, with the watcher running while Notepad opens (it was caught and focus was handed back):
 
 ![A real lumio-focusguard run on a Windows runner](assets/real-steal.png)
 

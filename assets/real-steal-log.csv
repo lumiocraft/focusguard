@@ -1,0 +1,2 @@
+time,verdict,to_program,to_title,from_program,from_title,idle_ms,restored
+2026-11-30T18:14:20Z,STOLEN,"notepad.exe","Untitled - Notepad","WindowsTerminal.exe","C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent",235125,true

@@ -1,0 +1,14 @@
+lumio-focusguard (SIMULATED session: made-up programs, real engine)
+guard on: stolen focus is handed back
+21:14:00  start    Code.exe "main.go - Visual Studio Code"  <-  nothing  (idle 0.3s)
+21:14:09  STOLEN   OneDrive.exe "Sign in to OneDrive"  <-  Code.exe "main.go - Visual Studio Code"  (idle 6.2s)  [focus handed back to Code.exe]
+21:14:31  user     chrome.exe "Stack Overflow"  <-  Code.exe "main.go - Visual Studio Code"  (idle 0.4s)
+21:14:44  STOLEN   AdobeUpdate.exe "Update available"  <-  chrome.exe "Stack Overflow"  (idle 9.8s)  [focus handed back to chrome.exe]
+21:14:58  user     Code.exe "main.go - Visual Studio Code"  <-  chrome.exe "Stack Overflow"  (idle 0.2s)
+21:15:11  STOLEN   AdobeUpdate.exe "Update available"  <-  Code.exe "main.go - Visual Studio Code"  (idle 11.3s)  [focus handed back to Code.exe]
+21:15:35  STOLEN   Teams.exe "Chat | Teams"  <-  Code.exe "main.go - Visual Studio Code"  (idle 14.0s)  [focus handed back to Code.exe]
+
+PROGRAM          STEALS  RETURNED  LAST      LAST WINDOW
+AdobeUpdate.exe       2         2  21:15:11  "Update available"
+OneDrive.exe          1         1  21:14:09  "Sign in to OneDrive"
+Teams.exe             1         1  21:15:35  "Chat | Teams"
