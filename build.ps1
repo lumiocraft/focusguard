@@ -1,7 +1,7 @@
 # Builds both Windows architectures and a zip, the same way the release
 # workflow does. Run from the repo root:  .\build.ps1
 $ErrorActionPreference = "Stop"
-$v = "1.0.0"
+$v = "1.0.1"
 go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {

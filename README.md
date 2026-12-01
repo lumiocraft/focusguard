@@ -18,7 +18,7 @@ And a real run recorded by the Windows runner in this repo's CI, with the watche
 
 ![A real lumio-focusguard run on a Windows runner](assets/real-steal.png)
 
-The raw text of both is in [`assets/`](assets/) and the CI run that produced them is linked in the commit.
+The raw text of both is in [`assets/`](assets/) and the CI run that produced them is linked in the commit. The pictures are that recorded text drawn on a charcoal backdrop, with nothing added or changed.
 
 ## The problem
 
@@ -48,13 +48,13 @@ It brings your previous window back with `SetForegroundWindow`. Windows blocks t
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-focusguard-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-focusguard-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it and open a terminal in that folder.
 3. Run `lumio-focusguard.exe`, or `lumio-focusguard.exe --guard`.
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-focusguard-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-focusguard-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
