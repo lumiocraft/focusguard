@@ -1,6 +1,6 @@
 # Lumio FocusGuard
 
-[![CI](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-focusguard)](https://github.com/lumiocraft/lumio-focusguard/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-focusguard)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+[![CI](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-focusguard?color=555555)](https://github.com/lumiocraft/lumio-focusguard/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-focusguard?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
 
 **Something just stole your keyboard focus while you were typing. Which program was it?**
 
