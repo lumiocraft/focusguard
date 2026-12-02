@@ -9,7 +9,10 @@ import (
 	"github.com/lumiocraft/focusguard/internal/focus"
 )
 
-var version = "dev"
+// version is stamped by build.ps1 / the release workflow; the default
+// matches the latest changelog entry so plain `go build` (as the README
+// shows) still reports a real version.
+var version = "1.0.1"
 
 func main() {
 	o, err := focus.ParseArgs(os.Args[1:])
