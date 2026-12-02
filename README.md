@@ -90,4 +90,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip.
 ## License
 
 MIT, see [LICENSE](LICENSE).
-(https://payhip.com/lumiodigitalshop) | [Redbubble](https://www.redbubble.com/people/LumioDesignsCo/shop) | [Ko-fi](https://ko-fi.com/lumiostudio)
