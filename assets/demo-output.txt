@@ -1,4 +1,4 @@
-lumio-focusguard (SIMULATED session: made-up programs, real engine)
+focusguard (SIMULATED session: made-up programs, real engine)
 guard on: stolen focus is handed back
 21:14:00  start    Code.exe "main.go - Visual Studio Code"  <-  nothing  (idle 0.3s)
 21:14:09  STOLEN   OneDrive.exe "Sign in to OneDrive"  <-  Code.exe "main.go - Visual Studio Code"  (idle 6.2s)  [focus handed back to Code.exe]

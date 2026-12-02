@@ -33,7 +33,7 @@ func Demo(guard bool) string {
 		{95, w(14, "Teams.exe", "Chat | Teams"), 14000},
 	}
 	var b strings.Builder
-	b.WriteString("lumio-focusguard (SIMULATED session: made-up programs, real engine)\n")
+	b.WriteString("focusguard (SIMULATED session: made-up programs, real engine)\n")
 	if guard {
 		b.WriteString("guard on: stolen focus is handed back\n")
 	}

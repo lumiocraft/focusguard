@@ -1,6 +1,6 @@
 //go:build windows
 
-// Package winfocus is the Windows side of lumio-focusguard: a foreground
+// Package winfocus is the Windows side of focusguard: a foreground
 // window hook, window and process lookups, and handing focus back.
 package winfocus
 
@@ -14,7 +14,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/lumiocraft/lumio-focusguard/internal/focus"
+	"github.com/lumiocraft/focusguard/internal/focus"
 )
 
 var (
@@ -154,7 +154,7 @@ func Watch(fn func(w focus.WinInfo, idleMs int), stop <-chan struct{}) {
 	cb = func(h uintptr) { fn(Info(h), IdleMs()) }
 	hk, _, _ := pSetWinEventHook.Call(eventForeground, eventForeground, 0, syscall.NewCallback(hookProc), 0, 0, outOfContext|skipOwnProcess)
 	if hk == 0 {
-		fmt.Fprintln(os.Stderr, "lumio-focusguard: could not install the focus hook")
+		fmt.Fprintln(os.Stderr, "focusguard: could not install the focus hook")
 		return
 	}
 	defer pUnhookWinEvent.Call(hk)

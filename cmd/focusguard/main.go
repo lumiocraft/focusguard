@@ -1,4 +1,4 @@
-// Command lumio-focusguard finds the program that steals your keyboard focus
+// Command focusguard finds the program that steals your keyboard focus
 // on Windows and can hand focus back.
 package main
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lumiocraft/lumio-focusguard/internal/focus"
+	"github.com/lumiocraft/focusguard/internal/focus"
 )
 
 var version = "dev"
@@ -14,7 +14,7 @@ var version = "dev"
 func main() {
 	o, err := focus.ParseArgs(os.Args[1:])
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-focusguard:", err)
+		fmt.Fprintln(os.Stderr, "focusguard:", err)
 		fmt.Fprint(os.Stderr, focus.Usage)
 		os.Exit(2)
 	}
@@ -22,7 +22,7 @@ func main() {
 	case o.Help:
 		fmt.Print(focus.Usage)
 	case o.Version:
-		fmt.Println("lumio-focusguard", version)
+		fmt.Println("focusguard", version)
 	case o.Demo:
 		fmt.Print(focus.Demo(o.Config.Guard))
 	default:

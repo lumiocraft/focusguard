@@ -23,13 +23,13 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           foreach ($arch in 'amd64','arm64') {
             $env:GOOS = 'windows'; $env:GOARCH = $arch
-            go build -trimpath -ldflags "-s -w -X main.version=$v" -o "dist/lumio-focusguard.exe" ./cmd/lumio-focusguard
+            go build -trimpath -ldflags "-s -w -X main.version=$v" -o "dist/focusguard.exe" ./cmd/focusguard
             if ($LASTEXITCODE -ne 0) { throw "build failed" }
-            $dir = "dist/lumio-focusguard-$v-windows-$arch"
+            $dir = "dist/focusguard-$v-windows-$arch"
             New-Item -ItemType Directory -Force $dir | Out-Null
-            Move-Item dist/lumio-focusguard.exe "$dir/lumio-focusguard.exe"
+            Move-Item dist/focusguard.exe "$dir/focusguard.exe"
             Copy-Item README.md, LICENSE $dir
-            Compress-Archive -Path "$dir/*" -DestinationPath "dist/lumio-focusguard-$v-windows-$arch.zip"
+            Compress-Archive -Path "$dir/*" -DestinationPath "dist/focusguard-$v-windows-$arch.zip"
           }
           Get-ChildItem dist/*.zip | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()

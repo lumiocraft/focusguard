@@ -31,7 +31,7 @@ func TestClassify(t *testing.T) {
 		{"typing", a, b, 200, User},
 		{"idle steal", a, b, 5000, Stolen},
 		{"same program", a, win(2, "code.exe", "y"), 9000, Ignored},
-		{"self", a, win(1, "lumio-focusguard.exe", ""), 9000, Ignored},
+		{"self", a, win(1, "focusguard.exe", ""), 9000, Ignored},
 		{"taskbar", a, WinInfo{HWND: 5, PID: 9, Proc: "explorer.exe", Class: "Shell_TrayWnd"}, 9000, Ignored},
 		{"start menu", a, win(9, "StartMenuExperienceHost.exe", ""), 9000, Ignored},
 		{"none", a, WinInfo{}, 9000, Ignored},

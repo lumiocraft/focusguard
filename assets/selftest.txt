@@ -1,7 +1,7 @@
 ok   tick count 
 ok   idle time (231219 ms)
 ok   empty handle is invalid 
-ok   own process name lumio-focusguard.exe
+ok   own process name focusguard.exe
 ok   SetWinEventHook installs 
 info foreground window: WindowsTerminal.exe "C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent" class CASCADIA_HOSTING_WINDOW_CLASS
 selftest passed

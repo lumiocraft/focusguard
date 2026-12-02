@@ -6,11 +6,11 @@ go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {
   $env:GOOS = 'windows'; $env:GOARCH = $arch
-  go build -trimpath -ldflags "-s -w -X main.version=$v" -o "dist/lumio-focusguard.exe" ./cmd/lumio-focusguard
-  $dir = "dist/lumio-focusguard-$v-windows-$arch"
+  go build -trimpath -ldflags "-s -w -X main.version=$v" -o "dist/focusguard.exe" ./cmd/focusguard
+  $dir = "dist/focusguard-$v-windows-$arch"
   New-Item -ItemType Directory -Force $dir | Out-Null
-  Move-Item -Force dist/lumio-focusguard.exe "$dir/lumio-focusguard.exe"
+  Move-Item -Force dist/focusguard.exe "$dir/focusguard.exe"
   Copy-Item README.md, LICENSE $dir
-  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/lumio-focusguard-$v-windows-$arch.zip"
+  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/focusguard-$v-windows-$arch.zip"
 }
-Write-Host "Built dist/lumio-focusguard-$v-windows-amd64.zip and arm64.zip"
+Write-Host "Built dist/focusguard-$v-windows-amd64.zip and arm64.zip"

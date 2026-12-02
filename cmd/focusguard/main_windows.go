@@ -8,8 +8,8 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/lumiocraft/lumio-focusguard/internal/focus"
-	"github.com/lumiocraft/lumio-focusguard/internal/winfocus"
+	"github.com/lumiocraft/focusguard/internal/focus"
+	"github.com/lumiocraft/focusguard/internal/winfocus"
 )
 
 func platformMain(o focus.Options) int {
@@ -21,7 +21,7 @@ func platformMain(o focus.Options) int {
 	if o.Log != "" {
 		f, err := os.OpenFile(o.Log, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "lumio-focusguard:", err)
+			fmt.Fprintln(os.Stderr, "focusguard:", err)
 			return 2
 		}
 		defer f.Close()
@@ -31,7 +31,7 @@ func platformMain(o focus.Options) int {
 		logf = f
 	}
 	eng := focus.NewEngine(o.Config, winfocus.Sink{})
-	fmt.Println("lumio-focusguard is watching. Press Ctrl+C for the summary.")
+	fmt.Println("focusguard is watching. Press Ctrl+C for the summary.")
 	if o.Config.Guard {
 		fmt.Println("guard on: stolen focus is handed back.")
 	}

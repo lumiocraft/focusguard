@@ -7,19 +7,19 @@ import (
 )
 
 // Usage is the help text.
-const Usage = `lumio-focusguard - find the program that steals your focus, and take it back
+const Usage = `focusguard - find the program that steals your focus, and take it back
 
 Usage:
-  lumio-focusguard                 watch and print every focus steal (Ctrl+C for a summary)
-  lumio-focusguard --guard         also hand focus back to the window you were using
-  lumio-focusguard --allow a.exe,b.exe   programs that may take focus (comma list)
-  lumio-focusguard --idle 1200     ms without input that counts as "not you" (default 1200)
-  lumio-focusguard --all           also print normal switches
-  lumio-focusguard --log file.csv  write every change to a CSV file
-  lumio-focusguard --for 10m       stop after a while and print the summary
-  lumio-focusguard --demo          show a made-up session (no Windows needed)
-  lumio-focusguard --selftest      check that the Windows hooks work
-  lumio-focusguard --version
+  focusguard                 watch and print every focus steal (Ctrl+C for a summary)
+  focusguard --guard         also hand focus back to the window you were using
+  focusguard --allow a.exe,b.exe   programs that may take focus (comma list)
+  focusguard --idle 1200     ms without input that counts as "not you" (default 1200)
+  focusguard --all           also print normal switches
+  focusguard --log file.csv  write every change to a CSV file
+  focusguard --for 10m       stop after a while and print the summary
+  focusguard --demo          show a made-up session (no Windows needed)
+  focusguard --selftest      check that the Windows hooks work
+  focusguard --version
 
 Exit code: 0 normally, 1 if --for ended and a steal was seen, 2 on a usage error.
 `

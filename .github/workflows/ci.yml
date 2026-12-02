@@ -23,16 +23,16 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-focusguard.exe ./cmd/lumio-focusguard
-          ./lumio-focusguard.exe --version
-          ./lumio-focusguard.exe --selftest | Tee-Object -FilePath selftest.txt
+          go build -o focusguard.exe ./cmd/focusguard
+          ./focusguard.exe --version
+          ./focusguard.exe --selftest | Tee-Object -FilePath selftest.txt
           if ($LASTEXITCODE -ne 0) { throw "selftest failed with exit code $LASTEXITCODE" }
       - name: Record a real focus steal on Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $out = "real-steal.txt"
-          $p = Start-Process -FilePath ./lumio-focusguard.exe -ArgumentList '--guard','--for','12s','--log','steal-log.csv' -RedirectStandardOutput $out -PassThru -WindowStyle Hidden
+          $p = Start-Process -FilePath ./focusguard.exe -ArgumentList '--guard','--for','12s','--log','steal-log.csv' -RedirectStandardOutput $out -PassThru -WindowStyle Hidden
           Start-Sleep -Seconds 3
           $n = Start-Process notepad.exe -PassThru
           Start-Sleep -Seconds 3
@@ -44,7 +44,7 @@ jobs:
       - name: Record the simulated session
         if: runner.os == 'Windows'
         shell: cmd
-        run: lumio-focusguard.exe --demo --guard > demo-output.txt
+        run: focusguard.exe --demo --guard > demo-output.txt
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'
         with:

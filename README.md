@@ -1,10 +1,10 @@
 # Lumio FocusGuard
 
-[![CI](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-focusguard/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-focusguard?color=555555)](https://github.com/lumiocraft/lumio-focusguard/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-focusguard?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
+[![CI](https://github.com/lumiocraft/focusguard/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/focusguard/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/focusguard?color=555555)](https://github.com/lumiocraft/focusguard/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/focusguard?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
 
 **Something just stole your keyboard focus while you were typing. Which program was it?**
 
-`lumio-focusguard` watches which window comes to the front, tells a switch you made from one a program forced on you, names the program, and can hand focus back to the window you were using. One small console exe. No installer, no account, no network.
+`focusguard` watches which window comes to the front, tells a switch you made from one a program forced on you, names the program, and can hand focus back to the window you were using. One small console exe. No installer, no account, no network.
 
 [**Download for Windows**](../../releases/latest) | [Use](#use) | [Build it yourself](#build-it-yourself)
 
@@ -12,11 +12,11 @@
 
 A simulated session (made-up programs, but the real engine and the real output format). `--demo` prints it without Windows, and CI records it on a Windows runner:
 
-![lumio-focusguard demo session](assets/demo.png)
+![focusguard demo session](assets/demo.png)
 
 And a real run recorded by the Windows runner in this repo's CI, with the watcher running while Notepad opens (it was caught and focus was handed back):
 
-![A real lumio-focusguard run on a Windows runner](assets/real-steal.png)
+![A real focusguard run on a Windows runner](assets/real-steal.png)
 
 The raw text of both is in [`assets/`](assets/) and the CI run that produced them is linked in the commit. The pictures are that recorded text drawn on a charcoal backdrop, with nothing added or changed.
 
@@ -28,7 +28,7 @@ Windows apps pop up over what you are doing: updaters, sign-in prompts, chat app
 
 | Command | What happens |
 |---|---|
-| `lumio-focusguard` | prints every focus steal with program, window title and how long you had been idle |
+| `focusguard` | prints every focus steal with program, window title and how long you had been idle |
 | `--guard` | also hands focus back to the window you were using |
 | `--allow a.exe,b.exe` | programs that are allowed to take focus |
 | `--idle 1200` | how many ms without keyboard or mouse count as "not you" |
@@ -48,13 +48,13 @@ It brings your previous window back with `SetForegroundWindow`. Windows blocks t
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-focusguard-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `focusguard-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it and open a terminal in that folder.
-3. Run `lumio-focusguard.exe`, or `lumio-focusguard.exe --guard`.
+3. Run `focusguard.exe`, or `focusguard.exe --guard`.
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-focusguard-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash focusguard-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
@@ -65,10 +65,10 @@ It reads the title, program name and class of the window that comes to the front
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-focusguard.git
-cd lumio-focusguard
+git clone https://github.com/lumiocraft/focusguard.git
+cd focusguard
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o lumio-focusguard.exe ./cmd/lumio-focusguard
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o focusguard.exe ./cmd/focusguard
 ```
 
 On Windows, `.\build.ps1` builds both architectures and a zip.

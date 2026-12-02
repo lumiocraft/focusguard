@@ -1,4 +1,4 @@
-// Package focus is the portable core of lumio-focusguard: it decides if a
+// Package focus is the portable core of focusguard: it decides if a
 // change of the foreground window was a focus steal, keeps the log and the
 // summary, and decides when to hand focus back. The Windows hooks sit behind
 // the Sink interface, so everything here is unit tested on any OS.
