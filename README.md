@@ -1,4 +1,4 @@
-# Lumio FocusGuard
+# FocusGuard
 
 [![CI](https://github.com/lumiocraft/focusguard/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/focusguard/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/focusguard?color=555555)](https://github.com/lumiocraft/focusguard/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/focusguard?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
 
@@ -90,8 +90,4 @@ On Windows, `.\build.ps1` builds both architectures and a zip.
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
----
-
-Made by **Lumio**: small, useful and fun things for your desktop.
-[Payhip](https://payhip.com/lumiodigitalshop) | [Redbubble](https://www.redbubble.com/people/LumioDesignsCo/shop) | [Ko-fi](https://ko-fi.com/lumiostudio)
+(https://payhip.com/lumiodigitalshop) | [Redbubble](https://www.redbubble.com/people/LumioDesignsCo/shop) | [Ko-fi](https://ko-fi.com/lumiostudio)
