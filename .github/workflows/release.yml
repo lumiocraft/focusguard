@@ -33,7 +33,7 @@ jobs:
           }
           Get-ChildItem dist/*.zip | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
-            "$h  $($_.Name)" | Out-File -Append -Encoding ascii dist/SHA256SUMS.txt
+            [IO.File]::AppendAllText("dist/SHA256SUMS.txt", "$h  $($_.Name)`n")
           }
       - name: Publish release
         shell: pwsh
